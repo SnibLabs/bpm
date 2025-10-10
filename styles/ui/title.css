@@ -1,0 +1,48 @@
+/* Title screen specific layout (kept separate to avoid bloating menus.css) */
+
+/* Row that holds actions (buttons) and the decorative art image */
+.menu-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, calc(2.4vmin * var(--ui-scale)), 28px);
+  margin: clamp(8px, calc(1.8vmin * var(--ui-scale)), 18px) 0;
+  flex-wrap: wrap; /* stack on small screens */
+}
+
+.menu-col.actions {
+  flex: 1 1 360px;
+  min-width: min(420px, 100%);
+}
+
+.menu-col.art {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scale down the illustration and keep it inside the tile */
+.menu-illustration {
+  display: block;
+  width: clamp(180px, 30vw, 380px);
+  max-height: clamp(160px, 40vh, 360px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.35));
+  border-radius: 12px;
+  /* Prevent image from overflowing panel padding */
+}
+
+/* On very small screens put the image below the buttons */
+@media (max-width: 720px) {
+  .menu-hero-row { flex-direction: column; align-items: stretch; }
+  .menu-col.actions { order: 1; }
+  .menu-col.art { order: 2; }
+  .menu-illustration { width: min(80vw, 420px); max-height: 40vh; margin: 0 auto; }
+}
+
+/* Ultra-wide tuning */
+@media (min-aspect-ratio: 21/9) and (min-width: 1600px) {
+  .menu-illustration { width: clamp(220px, 22vw, 480px); }
+}

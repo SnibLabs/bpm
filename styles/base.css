@@ -1,0 +1,24 @@
+/* Base reset and layout */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: #e5e7eb; /* light gray */
+  background: #0b0f14; /* dark background for contrast */
+}
+
+/* App layout: canvas + right menu */
+#app {
+  display: flex;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+/* Canvas fills remaining space */
+#gameCanvas {
+  flex: 1 1 auto;
+  display: block; /* removes inline whitespace */
+  background: #111827; /* subtle dark */
+}

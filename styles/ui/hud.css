@@ -1,0 +1,32 @@
+/* HUD elements (HTML overlay; main HUD is canvas-rendered) */
+#hud-bar {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--hud-pad);
+  padding-top: calc(var(--hud-pad) + var(--safe-top));
+  color: var(--color-ui);
+  font-size: clamp(16px, calc(2.2vmin * var(--ui-scale)), 22px);
+  text-shadow: 0 2px 14px #f7258570, 0 0 10px #00f2fe80;
+  pointer-events: none;
+}
+
+.hud-score, .hud-level, .hud-hits {
+  background: hsla(270, 70%, 30%, 0.7);
+  padding: 8px 18px; border-radius: 10px; font-weight: 600;
+  box-shadow: 0 1px 12px 0 #00f2fe30;
+  pointer-events: none;
+}
+
+.hud-feedback {
+  position: absolute; left: 50%; top: 80px; transform: translateX(-50%);
+  font-size: clamp(22px, calc(3vmin * var(--ui-scale)), 40px);
+  font-weight: 900; color: var(--color-perfect);
+  text-shadow: 0 0 20px var(--color-perfect), 0 2px 12px #f7258570;
+  pointer-events: none; opacity: 0; animation: feedbackFade 1s ease;
+}
+
+@keyframes feedbackFade {
+  0% { opacity: 1; transform: translateX(-50%) scale(1.1);} 
+  60% { opacity: 1; } 
+  100% { opacity: 0; transform: translateX(-50%) scale(1.08);} 
+}

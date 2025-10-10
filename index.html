@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#231942" />
+    <title>Neon Flow</title>
+    <!-- High-contrast EDM font for crisp UI/Logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- New CSS structure: base + UI splits -->
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/ui/menus.css">
+    <link rel="stylesheet" href="styles/ui/hud.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="ui-overlay"></div>
+    </div>
+    <!-- MANDATORY: Every JS file generated MUST have a script tag -->
+    <script src="utils.js"></script>
+    <script src="objectPool.js"></script>
+    <!-- Quality constants before manager -->
+    <script src="quality/tierSettings.js"></script>
+    <!-- Quality manager internals -->
+    <script src="quality/manager/utils.js"></script>
+    <script src="quality/manager/hysteresis.js"></script>
+    <script src="quality/manager/hqPlus.js"></script>
+    <script src="quality/manager/fineScale.js"></script>
+    <script src="qualityManager.js"></script>
+
+    <script src="stateManager.js"></script>
+    <script src="inputHandler.js"></script>
+    <script src="audioManager.js"></script>
+    <script src="beatWorker.js"></script>
+    <!-- Rhythm utilities for BPM estimation and grid quantization -->
+    <script src="rhythmUtils.js"></script>
+    <script src="chartAudit.js"></script>
+    <script src="levelManager.js"></script>
+    <script src="scoreManager.js"></script>
+    <script src="noteEntity.js"></script>
+    <script src="noteSpawner.js"></script>
+    <!-- Split renderer modules -->
+    <!-- Background helpers must load before the background renderer -->
+    <script src="renderers/background/helpers.js"></script>
+    <script src="backgroundRenderer.js"></script>
+    <!-- Note renderer helpers -->
+    <script src="renderers/note/helpers.js"></script>
+    <!-- New split note caches -->
+    <script src="renderers/note/caches/gradients.js"></script>
+    <script src="renderers/note/caches/strips.js"></script>
+    <script src="renderers/note/caches/vignettes.js"></script>
+    <script src="renderers/note/caches/sprites.js"></script>
+    <script src="renderers/note/caches/staticLayer.js"></script>
+    <script src="renderers/note/caches/index.js"></script>
+    <script src="renderers/note/drawers.js"></script>
+    <script src="noteRenderer.js"></script>
+    <!-- Note renderer prototypes -->
+    <script src="renderers/note/lanes.js"></script>
+    <script src="renderers/note/targets.js"></script>
+    <script src="renderers/note/notes.js"></script>
+    <!-- Feedback helpers must load before the feedback renderer -->
+    <script src="renderers/feedback/helpers.js"></script>
+    <script src="feedbackRenderer.js"></script>
+    <!-- Hit particles helpers -->
+    <script src="hitParticles/sprites.js"></script>
+    <script src="hitParticles/emitter.js"></script>
+    <script src="hitParticles.js"></script>
+    <!-- Orchestrator -->
+    <script src="renderer.js"></script>
+    <!-- New: UI scaling and safe-area manager -->
+    <script src="uiScale.js"></script>
+    <script src="uiManager.js"></script>
+    <script src="menuScene.js"></script>
+    <script src="optionsScene.js"></script>
+    <script src="latencyCalibrationScene.js"></script>
+    <script src="preloadScene.js"></script>
+    <script src="gameScene.js"></script>
+    <script src="pauseScene.js"></script>
+    <script src="gameOverScene.js"></script>
+    <script src="levelSelectScene.js"></script>
+    <script src="hud.js"></script>
+    <script src="tutorialScene.js"></script>
+    <script src="gameLoop.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
